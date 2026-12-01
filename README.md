@@ -42,6 +42,15 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and build on every p
 | AC5 | The result is clear; existing bookings remain unchanged. |
 | AC6 | Invalid inputs show understandable feedback. |
 
+Duration feedback (Issue #1, reason code `INVALID_DURATION` in both cases):
+
+| Input | Message |
+|---|---|
+| over 120 (e.g. `121`) | `Duration is 121 minutes, but the maximum is 120 minutes. Choose 120 minutes or less.` (values above 999 are shown as `more than 999`) |
+| `0`, empty or not a whole number | `Duration must be a whole number of minutes from 1 to 120.` |
+
+The Appsmith low-code build (`lowcode/`) still shows the generic message for both cases; see issue #4.
+
 ## Workflow
 
 1. Open an issue with current behaviour, expected behaviour and acceptance criteria.

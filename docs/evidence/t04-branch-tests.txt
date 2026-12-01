@@ -1,0 +1,27 @@
+# Branch fix/duration-feedback checks 2026-12-01T23:31:15+05:00
+$ npm run lint
+
+$ npm run typecheck
+
+$ npx vitest run --reporter=verbose tests/duration-feedback.test.ts
+ ✓ tests/duration-feedback.test.ts > duration feedback (Issue #1 / #2) > 121 minutes -> Unavailable INVALID_DURATION, message names 121 and the 120-minute maximum
+ ✓ tests/duration-feedback.test.ts > duration feedback (Issue #1 / #2) > a very large duration is reported the same way and is not echoed as raw text
+ ✓ tests/duration-feedback.test.ts > duration feedback (Issue #1 / #2) > 0 minutes -> INVALID_DURATION with the unchanged 1–120 message
+ ✓ tests/duration-feedback.test.ts > duration feedback (Issue #1 / #2) > 120 minutes (boundary) is valid
+ ✓ tests/duration-feedback.test.ts > booking decisions unchanged (retest) > overlap 10:30 + 60 -> OVERLAP
+ ✓ tests/duration-feedback.test.ts > booking decisions unchanged (retest) > blocked room -> BLOCKED
+ ✓ tests/duration-feedback.test.ts > booking decisions unchanged (retest) > adjacent 11:00–13:00 between both bookings -> OK
+ ✓ tests/duration-feedback.test.ts > booking decisions unchanged (retest) > existing bookings are unchanged after all checks
+      Tests  8 passed (8)
+$ npm test
+ ✓ tests/availability.regression.test.ts (17 tests) 3ms
+ ✓ tests/availability.parity.test.ts (15 tests) 3ms
+ ✓ tests/practice12.contract.test.ts (19 tests) 4ms
+ ✓ tests/duration-feedback.test.ts (8 tests) 5ms
+ Test Files  4 passed (4)
+      Tests  59 passed (59)
+$ npm run build
+✓ built in 1.59s
+$ python test_booking.py
+
+OK
