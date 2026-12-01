@@ -1,0 +1,10 @@
+*   e38069e (HEAD -> main, origin/main) Merge PR #3: improve feedback for durations over 120 minutes (closes #1, #2)
+|\  
+| * e14967d (origin/fix/duration-feedback, fix/duration-feedback) docs: AI review log and background-agent task design
+| * a32cabd fix: address review on PR #3
+| * b69e84d docs: before/after screenshots of the 121-minute message
+| * b285446 docs: Practice #13 evidence (baseline, .gitignore check, protected-branch test, test runs)
+| * 45e7714 test: regression tests for 0/120/121-minute durations and unchanged decisions
+| * a3bc625 fix(validation): explain durations over the 120-minute maximum
+|/  
+* 8df28bd (tag: baseline) chore: baseline import of Smart Campus checker (Practice #12 final, 0aec49f)
