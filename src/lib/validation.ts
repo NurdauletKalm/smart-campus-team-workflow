@@ -22,7 +22,16 @@ export function validateRequest(raw: RawRequest, now: number): ValidRequest | In
     return { ok: false, reason: 'INVALID_INPUT', message: 'Enter a start time in 24-hour HH:MM format, e.g. 11:30.' };
   }
   const duration = parseMinutes(raw.duration.trim());
-  if (Number.isNaN(duration) || duration < 1 || duration > MAX_DURATION) {
+  // Issue #1: say what is wrong when the maximum is exceeded. Only the validated whole number is shown,
+  // never the raw input; the decision (INVALID_DURATION) is unchanged.
+  if (duration > MAX_DURATION) {
+    return {
+      ok: false,
+      reason: 'INVALID_DURATION',
+      message: `Duration is ${duration} minutes, but the maximum is ${MAX_DURATION} minutes. Choose ${MAX_DURATION} minutes or less.`,
+    };
+  }
+  if (Number.isNaN(duration) || duration < 1) {
     return {
       ok: false,
       reason: 'INVALID_DURATION',
