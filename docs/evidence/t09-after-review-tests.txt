@@ -1,0 +1,31 @@
+# After review fixes 2026-12-01T23:35:42+05:00
+
+
+ ✓ tests/duration-feedback.test.ts > duration feedback (Issue #1 / #2) > 121 minutes -> Unavailable INVALID_DURATION, message names 121 and the 120-minute maximum
+ ✓ tests/duration-feedback.test.ts > duration feedback (Issue #1 / #2) > duration "122" -> exact message for 122 minutes
+ ✓ tests/duration-feedback.test.ts > duration feedback (Issue #1 / #2) > duration "0121" -> exact message for 121 minutes
+ ✓ tests/duration-feedback.test.ts > duration feedback (Issue #1 / #2) > duration " 121 " -> exact message for 121 minutes
+ ✓ tests/duration-feedback.test.ts > duration feedback (Issue #1 / #2) > duration "999" -> exact message for 999 minutes
+ ✓ tests/duration-feedback.test.ts > duration feedback (Issue #1 / #2) > huge duration (1000 chars) -> "more than 999"
+ ✓ tests/duration-feedback.test.ts > duration feedback (Issue #1 / #2) > huge duration (1111111111111111111111111 chars) -> "more than 999"
+ ✓ tests/duration-feedback.test.ts > duration feedback (Issue #1 / #2) > huge duration (1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111 chars) -> "more than 999"
+ ✓ tests/duration-feedback.test.ts > duration feedback (Issue #1 / #2) > the >120 message contains no markup characters
+ ✓ tests/duration-feedback.test.ts > duration feedback (Issue #1 / #2) > non-numeric / invalid "abc" -> unchanged generic message
+ ✓ tests/duration-feedback.test.ts > duration feedback (Issue #1 / #2) > non-numeric / invalid "" -> unchanged generic message
+ ✓ tests/duration-feedback.test.ts > duration feedback (Issue #1 / #2) > non-numeric / invalid "<b>121</b>" -> unchanged generic message
+ ✓ tests/duration-feedback.test.ts > duration feedback (Issue #1 / #2) > non-numeric / invalid "12.5" -> unchanged generic message
+ ✓ tests/duration-feedback.test.ts > duration feedback (Issue #1 / #2) > non-numeric / invalid "-5" -> unchanged generic message
+ ✓ tests/duration-feedback.test.ts > duration feedback (Issue #1 / #2) > 0 minutes -> INVALID_DURATION with the unchanged 1–120 message
+ ✓ tests/duration-feedback.test.ts > duration feedback (Issue #1 / #2) > 120 minutes (boundary) is valid
+ ✓ tests/duration-feedback.test.ts > check order unchanged for 121 minutes > blocked room -> INVALID_DURATION with the new message
+ ✓ tests/duration-feedback.test.ts > check order unchanged for 121 minutes > past start 08:00 -> INVALID_DURATION with the new message
+ ✓ tests/duration-feedback.test.ts > check order unchanged for 121 minutes > would end after 24:00 -> INVALID_DURATION with the new message
+ ✓ tests/duration-feedback.test.ts > booking decisions unchanged (retest) > overlap 10:30 + 60 -> OVERLAP
+ ✓ tests/duration-feedback.test.ts > booking decisions unchanged (retest) > blocked room -> BLOCKED
+ ✓ tests/duration-feedback.test.ts > booking decisions unchanged (retest) > adjacent 11:00–13:00 between both bookings -> OK
+ ✓ tests/duration-feedback.test.ts > booking decisions unchanged (retest) > existing bookings are unchanged after all checks
+      Tests  23 passed (23)
+ Test Files  4 passed (4)
+      Tests  74 passed (74)
+✓ built in 1.31s
+OK

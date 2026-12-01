@@ -5,6 +5,9 @@ import { DAY_MINUTES, MAX_DURATION, parseMinutes, toHHMM } from './availability'
 
 export type ReasonCode = 'OK' | 'OVERLAP' | 'BLOCKED' | 'INVALID_DURATION' | 'PAST_START' | 'INVALID_INPUT';
 
+/** Largest duration echoed back in a message; larger values are shown as "more than 999". */
+export const MAX_SHOWN_DURATION = 999;
+
 export type RawRequest = { startTime: string; duration: string };
 
 export type ValidRequest = { ok: true; start: number; end: number; duration: number };
@@ -24,11 +27,15 @@ export function validateRequest(raw: RawRequest, now: number): ValidRequest | In
   const duration = parseMinutes(raw.duration.trim());
   // Issue #1: say what is wrong when the maximum is exceeded. Only the validated whole number is shown,
   // never the raw input; the decision (INVALID_DURATION) is unchanged.
+  // NaN > MAX_DURATION is false, so non-numeric input falls through to the generic message below
+  // (pinned by a regression test, review comment on PR #3).
   if (duration > MAX_DURATION) {
+    // AI review S2: very long digit strings would print as "1e+24" or "Infinity"; cap what is shown.
+    const shown = duration > MAX_SHOWN_DURATION ? `more than ${MAX_SHOWN_DURATION}` : String(duration);
     return {
       ok: false,
       reason: 'INVALID_DURATION',
-      message: `Duration is ${duration} minutes, but the maximum is ${MAX_DURATION} minutes. Choose ${MAX_DURATION} minutes or less.`,
+      message: `Duration is ${shown} minutes, but the maximum is ${MAX_DURATION} minutes. Choose ${MAX_DURATION} minutes or less.`,
     };
   }
   if (Number.isNaN(duration) || duration < 1) {
