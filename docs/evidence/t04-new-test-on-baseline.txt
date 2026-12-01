@@ -1,0 +1,11 @@
+# New regression test against the BASELINE validation.ts (8df28bd) 2026-12-01T23:31:06+05:00
+   × duration feedback (Issue #1 / #2) > 121 minutes -> Unavailable INVALID_DURATION, message names 121 and the 120-minute maximum 5ms
+   × duration feedback (Issue #1 / #2) > a very large duration is reported the same way and is not echoed as raw text 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'Duration must be a whole number of mi…' to be 'Duration is 121 minutes, but the maxi…' // Object.is equality
+Expected: "Duration is 121 minutes, but the maximum is 120 minutes. Choose 120 minutes or less."
+Received: "Duration must be a whole number of minutes from 1 to 120."
+AssertionError: expected 'Duration must be a whole number of mi…' to contain '9999 minutes'
+Expected: "9999 minutes"
+Received: "Duration must be a whole number of minutes from 1 to 120."
+      Tests  2 failed | 6 passed (8)

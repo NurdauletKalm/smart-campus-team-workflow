@@ -1,0 +1,9 @@
+# Direct push to main test 2026-12-01T23:29:36+05:00
+  remote: error: GH006: Protected branch update failed for refs/heads/main.        
+  remote: 
+  remote: - Changes must be made through a pull request.        
+  remote: 
+  remote: - Required status check "checks" is expected.        
+  To https://github.com/NurdauletKalm/smart-campus-team-workflow.git
+   ! [remote rejected] HEAD -> main (protected branch hook declined)
+  error: failed to push some refs to 'https://github.com/NurdauletKalm/smart-campus-team-workflow.git'
