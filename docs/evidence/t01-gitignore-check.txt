@@ -1,0 +1,7 @@
+# .gitignore verification 2026-12-01T23:27:22+05:00
+IGNORED  .env  <- .gitignore:15:.env	.env
+IGNORED  test.log  <- .gitignore:11:*.log	test.log
+IGNORED  node_modules  <- .gitignore:2:node_modules/	node_modules
+IGNORED  dist  <- .gitignore:3:dist/	dist
+IGNORED  .claude/x  <- .gitignore:23:.claude/	.claude/x
+IGNORED  python/__pycache__/a.pyc  <- .gitignore:6:__pycache__/	python/__pycache__/a.pyc
